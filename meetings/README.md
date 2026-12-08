@@ -1,5 +1,11 @@
 # Meeting Log
 
+## After the 2026 reopening
+
+The group reopened in December 2026. Meeting dates and agendas will be announced on the [public-multicast](https://lists.w3.org/Archives/Public/public-multicast/) mailing list. Minutes or a summary of each meeting will be posted to that list or to a GitHub issue.
+
+## 2021-2022
+
 * 2022-09-07: [minutes](https://docs.google.com/document/d/1DoQc49twZk9OZeTJEryI1ZBRAkXIy4Nud6lxgaRMb4E), [video](https://youtu.be/d939HLoIhYs)
 * 2022-08-02: [minutes](https://docs.google.com/document/d/1vop1sEctzAGANR6zG37_6QxnUuP-z3R6-LdWXIQ-yfk), [video](https://youtu.be/ShVX7_jacyY)
 * 2022-07-06: [minutes](https://docs.google.com/document/d/1aGyLFiaIuwlcvRGueVKsPmpF1EYVAKSJHf8usxfQvoE), [video](https://youtu.be/3EgWETPIx1M)
