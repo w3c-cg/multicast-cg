@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <title>
-      Multicast Community Group Charter
+      [DRAFT] Multicast Community Group Charter
     </title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
@@ -35,31 +35,18 @@
     <div class="note">
       <p>
         <strong>This is a proposed charter. It has not been adopted.</strong>
-        The Multicast Community Group reopened in December 2026. Until a new
-        charter is adopted, the group follows the
-        <a href="https://github.com/w3c-cg/multicast-cg/blob/b4f62f70396551197bae23719fe0b99f804c8b0a/multicast-cg-charter.html">Previous
-        Charter</a>, ratified by group consensus on 2021-06-23. This proposal
-        changes the goals, scope and deliverables of that charter, so it is to
-        be adopted under that charter's rule for amendments:
+        It would replace the Previous Charter listed below. It changes the
+        goals, scope, deliverables and liaisons of that charter, and it takes
+        its policy and licensing text from the current W3C Community Group
+        charter template, so it no longer requires Specifications to use the
+        W3C Software and Document License. The group will decide whether to
+        adopt it by a 30-day vote that needs 2/3 of the votes cast, following
+        the Previous Charter's rule for amendments, which this proposal keeps
+        unchanged (see <a href="#charter-change">Amendments to this
+        Charter</a>).
       </p>
-      <blockquote>
-        <p>
-          The group can decide to work on a proposed amended charter, editing the
-          text using the Decision Process described above.
-          The decision on whether to adopt the amended charter is made by
-          conducting a 30-day vote on the proposed new charter. The new charter, if
-          approved, takes effect on either the proposed date in the charter itself,
-          or 7 days after the result of the election is announced, whichever is
-          later. A new charter must receive 2/3 of the votes cast in the approval
-          vote to pass. The group may make simple corrections to the charter such
-          as deliverable dates by the simpler group decision process rather than
-          this charter amendment process. The group will use the amendment process
-          for any substantive changes to the goals, scope, deliverables, decision
-          process or rules for amending the charter.
-        </p>
-      </blockquote>
       <p>
-        This Charter is a work in progress. To submit feedback, please use
+        To submit feedback, please use
         <a href="https://github.com/w3c-cg/multicast-cg">the GitHub repository</a> Issues list.
       </p>
     </div>
@@ -68,7 +55,7 @@
       </li>
       <li>Previous Charter: <a href="https://github.com/w3c-cg/multicast-cg/blob/b4f62f70396551197bae23719fe0b99f804c8b0a/multicast-cg-charter.html">multicast-cg-charter.html at commit b4f62f7</a>, ratified by group consensus on 2021-06-23
       </li>
-      <li>Start Date: none proposed; if adopted, 7 days after the result of the approval vote is announced
+      <li>Start Date: 7 days after the result of the approval vote is announced
       </li>
       <li>Last Modified: 2026-12-09 (<a href="https://github.com/w3c-cg/multicast-cg/commits/main/multicast-cg-charter.html">Commit History</a>)
       </li>
@@ -166,8 +153,9 @@
     <p>The definition of network protocols for multicast transport or
     routing is out of scope for this group.  This includes multicast
     extensions to QUIC, protocols for carrying Media over QUIC over
-    multicast, and the multicast transport protocols that multicast-to-HTTP
-    gateways use.
+    multicast, the multicast transport protocols that multicast-to-HTTP
+    gateways use, and mechanisms for authenticating multicast data or for
+    multicast congestion control.
     In general, it is expected that
     protocol definition will be handled in the IETF.  (Note however that
     liaison statements to appropriate IETF groups or evaluations of how
@@ -183,9 +171,9 @@
     <h4 id="phase1">
       Phase 1
     </h4>
-    <p>The initial priority will focus on a receive-only API that lets web applications receive source-specific multicast (SSM), starting from a proposal to extend <a href="https://www.w3.org/TR/webtransport/">WebTransport</a> with a multicast receive capability. The group may instead specify a separate interface if incubation shows that a WebTransport extension does not fit.
+    <p>The initial priority will focus on a receive-only API that lets web applications receive source-specific multicast (SSM): a proposal to extend <a href="https://www.w3.org/TR/webtransport/">WebTransport</a> with a multicast receive capability or, if incubation shows that such an extension does not fit, a separate interface.
     </p>
-    <p>The Specification will include the permission and consent model, security and privacy considerations, the data authentication and congestion control checks that a user agent performs before it delivers multicast data to a web application, and fallback where multicast is not available. Any API that the reports on QUIC multicast and on Media over QUIC (see <a href="#reports">Non-Normative Reports</a>) show to be needed is part of this Specification.
+    <p>The Specification will include the permission and consent model, security and privacy considerations, the data authentication and congestion control checks that a user agent performs before it delivers multicast data to a web application, and fallback where multicast is not available.
     </p>
     <p>(Suggested starting point for incubation: early <a href="https://discourse.wicg.io/t/proposal-multicastreceiver-api/3939">Multicast Receive API proposal</a> and <a href="https://github.com/GrumpyOldTroll/chromium_fork">implementation</a>.)
     </p>
@@ -194,7 +182,7 @@
     <h4 id="phase2">
       Phase 2
     </h4>
-    <p>Later work will aim to extend other specifications that may be able to get improved performance by embedding interoperable open standards for multicast transport into various delivery APIs.  Specifications under consideration for this phase will include:
+    <p>Later work will aim to extend other W3C and WHATWG specifications that may be able to get improved performance by embedding interoperable open standards for multicast transport into various delivery APIs.  Specifications under consideration for this phase will include:
     </p>
     <ul>
       <li><a href="https://html.spec.whatwg.org/multipage/links.html#downloading-resources">HTML's "download" attribute</a>
@@ -216,22 +204,16 @@
       <ul>
         <li>Use Cases document
         </li>
-        <li>QUIC multicast and WebTransport: a requirements and gap analysis
-          of what the WebTransport API would need to receive the multicast
-          extensions to QUIC, and of what a user agent must verify before it
-          delivers data from a multicast QUIC channel to a web application
+        <li>QUIC multicast and WebTransport: requirements and gap analysis
+          for receiving the multicast extensions to QUIC proposed at the IETF
+          through the WebTransport API
         </li>
-        <li>Media over QUIC via multicast: use cases and requirements,
-          including which paths a user agent should support (SSM received
-          natively or through Automatic Multicast Tunneling, a multicast QUIC
-          channel, or both) and what it needs from a Media over QUIC catalog
-          to choose between multicast and unicast delivery
+        <li>Media over QUIC via multicast: use cases and requirements for
+          user agents that receive Media over QUIC delivered over multicast
         </li>
         <li>Multicast-to-HTTP gateways: use cases and requirements for
           delivering HTTP objects to unmodified clients through such gateways,
-          including whether a user agent needs to know that a response came
-          through a gateway, for example to check its integrity, and how Fetch
-          and HTML downloads could use multicast
+          and for how Fetch and HTML downloads could use multicast
         </li>
         <li>Security, privacy and consent considerations for receiving
           multicast in user agents
@@ -253,7 +235,7 @@
       Test Suites and Other Software
     </h3>
     <p>
-    The group MAY produce test suites to support the Specifications. Any test suites produced by this group will be made available under <a href="https://github.com/web-platform-tests/wpt/blob/master/LICENSE.md">the same license as WPT</a>. The group MAY also produce software to support testing, such as a local multicast sender for running tests without a multicast-capable network; such software will be made available under the same license.
+    The group MAY produce test suites to support the Specifications. Any test suites produced by this group will be made available under <a href="https://github.com/web-platform-tests/wpt/blob/master/LICENSE.md">the same license as WPT</a>. The group MAY also produce software to support testing; such software will be made available under the same license.
     </p>
     <h2 id="liaisons">
       Dependencies or Liaisons
@@ -270,9 +252,9 @@
     recommended for consideration is maintained in the github repo under <a href="https://github.com/w3c-cg/multicast-cg/blob/main/consensus-transport-protocols.md">consensus-transport-protocols.md</a>, to be updated as incubation proceeds according to group consensus.
     </p>
     <p>It's expected that implementations of the receive side of these
-    protocols on top of a secure WebTransport API can aid the success of
-    these evaluation efforts, which is a key motivator for the phased
-    approach outlined here.
+    protocols on top of the secure multicast receive API in Phase 1 can aid
+    the success of these evaluation efforts, which is a key motivator for
+    the phased approach outlined here.
     </p>
     <h3 id="w3c-groups">
       W3C Groups
@@ -280,17 +262,17 @@
     <p>The Multicast Community Group will also liaise with the following W3C Working groups:
     </p>
     <ul>
-      <li><a href="https://www.w3.org/groups/wg/webtransport">W3C WebTransport Working Group</a>
+      <li><a href="https://www.w3.org/groups/wg/webtransport/">W3C WebTransport Working Group</a>
       </li>
-      <li><a href="https://www.w3.org/groups/wg/media">W3C Media Working Group</a>
+      <li><a href="https://www.w3.org/groups/wg/media/">W3C Media Working Group</a>
       </li>
-      <li><a href="https://www.w3.org/groups/wg/webrtc">W3C WebRTC Working Group</a>
+      <li><a href="https://www.w3.org/groups/wg/webrtc/">W3C Web Real-Time Communications Working Group</a>
       </li>
     </ul>
     <p>The Multicast Community Group will also liaise with W3C Interest and Community groups with interests affected by multicast, including:
     </p>
     <ul>
-      <li><a href="https://www.w3.org/groups/ig/me">W3C Media & Entertainment Interest Group</a>
+      <li><a href="https://www.w3.org/groups/ig/me/">W3C Media and Entertainment Interest Group</a>
       </li>
     </ul>
     <h3 id="external-groups">
