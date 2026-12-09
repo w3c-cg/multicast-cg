@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <title>
-      Multicast Community Group Charter
+      [DRAFT] Multicast Community Group Charter
     </title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
@@ -10,7 +10,7 @@
     <style>
       body {
         max-width: 60em;
-        margin: auto;;
+        margin: auto;
       }
       *:target {
         background-color: yellow;
@@ -29,30 +29,48 @@
   </head>
   <body>
     <h1>
-      Multicast Community Group Charter
+      [DRAFT] Multicast Community Group Charter
     </h1>
-    <!-- template: https://w3c.github.io/cg-charter/CGCharter.html -->
-    <p>
-      This Charter was ratified by group consensus on 2021-06-23. To submit feedback,
-      please use <a href="https://github.com/w3c-cg/multicast-cg">the Github Repo</a> Issues list.
-    </p>
+    <!-- template: https://github.com/w3c/cg-charter (CGCharter.html) -->
+    <div class="note">
+      <p>
+        <strong>This is a proposed charter. It has not been adopted.</strong>
+        It would replace the Previous Charter listed below. It changes the
+        goals, scope, deliverables and liaisons of that charter, and it takes
+        its policy and licensing text from the current W3C Community Group
+        charter template, so it no longer requires Specifications to use the
+        W3C Software and Document License. The group will decide whether to
+        adopt it by a 30-day vote that needs 2/3 of the votes cast, following
+        the Previous Charter's rule for amendments, which this proposal keeps
+        unchanged (see <a href="#charter-change">Amendments to this
+        Charter</a>).
+      </p>
+      <p>
+        To submit feedback, please use
+        <a href="https://github.com/w3c-cg/multicast-cg">the GitHub repository</a> Issues list.
+      </p>
+    </div>
     <ul>
       <li>This Charter: <a href="https://w3c-cg.github.io/multicast-cg/multicast-cg-charter.html">https://w3c-cg.github.io/multicast-cg/multicast-cg-charter.html</a>
       </li>
-      <!-- <li>Previous Charter: <span class="remove">{TBD: URI}</span>
-      </li> -->
-      <li>Start Date: 2021-06-23
+      <li>Previous Charter: <a href="https://github.com/w3c-cg/multicast-cg/blob/b4f62f70396551197bae23719fe0b99f804c8b0a/multicast-cg-charter.html">multicast-cg-charter.html at commit b4f62f7</a>, ratified by group consensus on 2021-06-23
       </li>
-      <li>Last Modifed: 2021-06-23 (<a href="https://github.com/w3c-cg/multicast-cg/commits/main/multicast-cg-charter.html">Commit History</a>)
+      <li>Start Date: 7 days after the result of the approval vote is announced
+      </li>
+      <li>Last Modified: 2026-12-09 (<a href="https://github.com/w3c-cg/multicast-cg/commits/main/multicast-cg-charter.html">Commit History</a>)
       </li>
     </ul>
-    <h2 id="mission">
-      Mission
+    <h2 id="goals">
+      Goals
     </h2>
     <p>
-      The mission of the Multicast web community group is to enable multicast
-      IP transport for web traffic to efficiently solve scalability problems
-      in networking and web operations.
+      The goal of the Multicast Community Group is to enable multicast IP
+      transport for web traffic to efficiently solve scalability problems in
+      networking and web operations. Its focus is receive-only source-specific
+      multicast (SSM) for web applications, with the permission, consent,
+      security and privacy models, authentication and congestion control that
+      this requires in user agents. It also looks at how multicast could
+      deliver QUIC, Media over QUIC and HTTP content to web clients.
     </p>
     <h2 id="scope-of-work">
       Scope of Work
@@ -60,6 +78,7 @@
     <p>In general, topics related to secure transport using multicast IP and the application-layer signaling to support it are in scope.
     </p>
     <p>The CLA is applicable (as described in <a href="#process">the process section</a>) to any work contributing to normative specifications.  This includes in-scope work such as:
+    </p>
       <ul>
         <li>Explore and incubate APIs to enable multicast transport on the
           web (and their test suites), leveraging existing protocols and
@@ -71,12 +90,32 @@
         <li>Define fallback mechanisms for networks where multicast
           availability is limited or disabled by the network.
         </li>
+        <li>Define the permission and consent model for receiving multicast
+          in a user agent, its security and privacy considerations, and the
+          data authentication and congestion control checks that a user agent
+          performs before it delivers multicast data to a web application.
+        </li>
       </ul>
-    </p>
     <p>Other work that's in-scope but where the CLA is not expected to directly apply includes activities like:
+    </p>
       <ul>
         <li>Identify and refine use cases that can improve network
           efficiency and user experience through the use of multicast
+        </li>
+        <li>Study how user agents could support the multicast extensions to
+          QUIC proposed at the IETF, and what that would need from the
+          WebTransport API, in coordination with the W3C WebTransport Working
+          Group
+        </li>
+        <li>Study how user agents could receive Media over QUIC delivered
+          over multicast
+        </li>
+        <li>Identify use cases and requirements for delivering HTTP objects
+          to unmodified clients through multicast-to-HTTP gateways, and for
+          how Fetch and HTML downloads could use multicast
+        </li>
+        <li>Write implementation and testing guidance for user agents, web
+          applications and networks
         </li>
         <li>Find working group homes for incubated APIs after incubation
         </li>
@@ -97,13 +136,12 @@
           transport for appropriate use cases and where available.
         </li>
       </ul>
-    </p>
-    <h4 id="proprietary">
+    <h3 id="proprietary">
       Considerations on Proprietary Protocols
-    </h4>
+    </h3>
     <p>Work on open standards is preferred, but many existing uses of multicast have proprietary implementations, and some of these may be possible to operate on top of some web APIs as they become available.
     </p>
-    <p>Existing proprietary transport protocols MAY be evaluated and tracked for their performance characteristics and potential to address scalability problems, as long as their usage is consistent with the appropriate security considerations.  For example, evaluating performance characteristics of a proprietary implementation of a video player built on top of a multicast-enabled WebTransport API would not be out of scope for this group--it would be a case study of an example usage of a multicast WebTransport API.
+    <p>Existing proprietary transport protocols MAY be evaluated and tracked for their performance characteristics and potential to address scalability problems, as long as their usage is consistent with the appropriate security considerations.  For example, evaluating performance characteristics of a proprietary implementation of a video player built on top of a multicast-enabled WebTransport API would not be out of scope for this group&mdash;it would be a case study of an example usage of a multicast WebTransport API.
     </p>
     <p>Although such case studies may inform the analysis of use cases within the group, examination of such protocols does not imply that the proprietary implementation is subject to the CLA.
     </p>
@@ -113,7 +151,12 @@
       Out of Scope
     </h3>
     <p>The definition of network protocols for multicast transport or
-    routing is out of scope for this group.  In general, it is expected that
+    routing is out of scope for this group.  This includes multicast
+    extensions to QUIC, protocols for carrying Media over QUIC over
+    multicast, the multicast transport protocols that multicast-to-HTTP
+    gateways use, and mechanisms for authenticating multicast data or for
+    multicast congestion control.
+    In general, it is expected that
     protocol definition will be handled in the IETF.  (Note however that
     liaison statements to appropriate IETF groups or evaluations of how
     such protocols impact performance or otherwise impact web use cases
@@ -128,7 +171,9 @@
     <h4 id="phase1">
       Phase 1
     </h4>
-    <p>The initial priority will focus on a proposal to extend <a href="https://www.w3.org/TR/webtransport/">WebTransport</a> with a multicast receive capability.
+    <p>The initial priority will focus on a receive-only API that lets web applications receive source-specific multicast (SSM): a proposal to extend <a href="https://www.w3.org/TR/webtransport/">WebTransport</a> with a multicast receive capability or, if incubation shows that such an extension does not fit, a separate interface.
+    </p>
+    <p>The Specification will include the permission and consent model, security and privacy considerations, the data authentication and congestion control checks that a user agent performs before it delivers multicast data to a web application, and fallback where multicast is not available.
     </p>
     <p>(Suggested starting point for incubation: early <a href="https://discourse.wicg.io/t/proposal-multicastreceiver-api/3939">Multicast Receive API proposal</a> and <a href="https://github.com/GrumpyOldTroll/chromium_fork">implementation</a>.)
     </p>
@@ -137,44 +182,61 @@
     <h4 id="phase2">
       Phase 2
     </h4>
-    <p>Later work will aim to extend other W3C specifications that may be able to get improved performance by embedding interoperable open standards for multicast transport into various delivery APIs.  Specifications under consideration for this phase will include:
+    <p>Later work will aim to extend other W3C and WHATWG specifications that may be able to get improved performance by embedding interoperable open standards for multicast transport into various delivery APIs.  Specifications under consideration for this phase will include:
+    </p>
     <ul>
-      <li><a href="https://www.w3.org/TR/html52/links.html#downloading-resources">HTML's "download" attribute</a>
+      <li><a href="https://html.spec.whatwg.org/multipage/links.html#downloading-resources">HTML's "download" attribute</a>
       </li>
       <li><a href="https://fetch.spec.whatwg.org/#fetch-api">Fetch</a>
       </li>
       <li><a href="https://www.w3.org/TR/webrtc/">WebRTC</a>, specifically as related to <a href="https://www.w3.org/TR/webrtc-nv-use-cases/#videoconferencing*">video conferencing with a central server</a>
       </li>
     </ul>
-    This work MAY proceed in parallel with higher priority work, provided there are group members actively engaged with it.
+    <p>
+    This work MAY proceed in parallel with higher priority work, provided there are group members actively engaged with it. HTML and Fetch are WHATWG Living Standards, so changes to them would be proposed to the WHATWG.
     </p>
     <h3 id="reports">
       Non-Normative Reports
     </h3>
     <p>The group may produce other Community Group Reports within the scope of
       this charter but that are not Specifications, for instance:
+    </p>
       <ul>
         <li>Use Cases document
         </li>
-        <li>Primers
+        <li>QUIC multicast and WebTransport: requirements and gap analysis
+          for receiving the multicast extensions to QUIC proposed at the IETF
+          through the WebTransport API
+        </li>
+        <li>Media over QUIC via multicast: use cases and requirements for
+          user agents that receive Media over QUIC delivered over multicast
+        </li>
+        <li>Multicast-to-HTTP gateways: use cases and requirements for
+          delivering HTTP objects to unmodified clients through such gateways,
+          and for how Fetch and HTML downloads could use multicast
+        </li>
+        <li>Security, privacy and consent considerations for receiving
+          multicast in user agents
+        </li>
+        <li>Primers, and implementation and testing guidance, including notes
+          on network and home-gateway behavior that affects multicast receive,
+          without unduly highlighting specific vendors (see
+          <a href="#proprietary">Considerations on Proprietary Protocols</a>)
         </li>
         <li>Position statements
         </li>
         <li>Resources for evangelism (explanatory docs for different audiences, statistics-gathering)
         </li>
       </ul>
-    </p>
     <p>In general, other documents related to in-scope multicast work are welcome.  If there are individuals who will commit to being editors for a document, the group should agree to accept it as a work item.
     <!-- verbiage from https://www.w3.org/community/credentials/charter/  "work items" -->
     </p>
     <h3 id="test-suites">
-      Test Suites
+      Test Suites and Other Software
     </h3>
     <p>
-    The group MAY produce test suites to support the Specifications. Any test suites produced by this group will be made available under <a href="https://github.com/web-platform-tests/wpt/blob/master/LICENSE.md">the same license as WPT</a>.
+    The group MAY produce test suites to support the Specifications. Any test suites produced by this group will be made available under <a href="https://github.com/web-platform-tests/wpt/blob/master/LICENSE.md">the same license as WPT</a>. The group MAY also produce software to support testing; such software will be made available under the same license.
     </p>
-    <!-- <p id="credentials-example"><span class="remove">TBD: consider initially adopting a process based on the <a href="https://docs.google.com/document/d/1vj811aUbs8GwZUNo-LIFBHafsz4rZTSnRtPv7RQaqNc">Credential Community Group Work Item Process</a> as linked from <a href="https://www.w3.org/community/credentials/charter/">their May 2020 charter</a>, else define an adoption process.</span>
-    </p> -->
     <h2 id="liaisons">
       Dependencies or Liaisons
     </h2>
@@ -190,31 +252,27 @@
     recommended for consideration is maintained in the github repo under <a href="https://github.com/w3c-cg/multicast-cg/blob/main/consensus-transport-protocols.md">consensus-transport-protocols.md</a>, to be updated as incubation proceeds according to group consensus.
     </p>
     <p>It's expected that implementations of the receive side of these
-    protocols on top of a secure WebTransport API can aid the success of
-    these evaluation efforts, which is a key motivator for the phased
-    approach outlined here.
+    protocols on top of the secure multicast receive API in Phase 1 can aid
+    the success of these evaluation efforts, which is a key motivator for
+    the phased approach outlined here.
     </p>
     <h3 id="w3c-groups">
       W3C Groups
     </h3>
-    <p>The Multicast Web Community Group will also liaise with the following W3C Working groups:
-
+    <p>The Multicast Community Group will also liaise with the following W3C Working groups:
+    </p>
     <ul>
-      <li><a href="https://www.w3.org/groups/wg/webtransport">W3C Web Transport Working Group</a>
+      <li><a href="https://www.w3.org/groups/wg/webtransport/">W3C WebTransport Working Group</a>
       </li>
-      <li><a href="https://www.w3.org/groups/wg/webrtc">W3C WebRTC Working Group</a>
+      <li><a href="https://www.w3.org/groups/wg/media/">W3C Media Working Group</a>
+      </li>
+      <li><a href="https://www.w3.org/groups/wg/webrtc/">W3C Web Real-Time Communications Working Group</a>
       </li>
     </ul>
+    <p>The Multicast Community Group will also liaise with W3C Interest and Community groups with interests affected by multicast, including:
     </p>
-    <p>The Multicast Web Community Group will also liaise with W3C Interest and Community groups with interests affected by multicast, including:
     <ul>
-      <li><a href="https://www.w3.org/groups/ig/me">W3C Media & Entertainment Interest Group</a>
-      </li>
-      <li><a href="https://www.w3.org/groups/ig/web-networks">W3C Web & Networks Interest Group</a>
-      </li>
-      <li><a href="https://www.w3.org/community/webeco/">Web Ecology Community Group</a>
-      </li>
-      <li><a href="https://www.w3.org/community/wwca/">Web We Can Afford Community Group</a>
+      <li><a href="https://www.w3.org/groups/ig/me/">W3C Media and Entertainment Interest Group</a>
       </li>
     </ul>
     <h3 id="external-groups">
@@ -222,30 +280,35 @@
     </h3>
     <ul>
       <li><a href="https://datatracker.ietf.org/wg/webtrans/about/">IETF WebTransport Working Group</a>
+      </li>
       <li><a href="https://datatracker.ietf.org/wg/mboned/about/">IETF MBONE Deployment Working Group</a>
+      </li>
+      <li><a href="https://datatracker.ietf.org/wg/quic/about/">IETF QUIC Working Group</a>
+      </li>
+      <li><a href="https://datatracker.ietf.org/wg/moq/about/">IETF Media Over QUIC Working Group</a>
+      </li>
+      <li><a href="https://datatracker.ietf.org/wg/mops/about/">IETF Media Operations Working Group</a>
       </li>
       <li><a href="https://spec.whatwg.org/">WHATWG</a>, for the work in HTML and Fetch
       </li>
-      <li>Other IETF working groups such as <a href="https://datatracker.ietf.org/wg/avtcore/about/">AVTCore</a> and <a href="https://datatracker.ietf.org/wg/mmusic/about/">MMUSIC</a> as needed to support the WebRTC work
+      <li>Other IETF working groups such as <a href="https://datatracker.ietf.org/wg/avtcore/about/">AVTCore</a> as needed to support the WebRTC work
       </li>
       <li><a href="https://web-platform-tests.org/">Web Platform Tests</a>
       </li>
     </ul>
-    </p>
-    <!-- TBD: later on after some success in specs also reach https://www.w3.org/community/webmediaapi/ as part of evangelism -->
     <h2 id="process">
       Community and Business Group Process
     </h2>
     <p>
       The group operates under the <a href=
-      "https://www.w3.org/community/about/agreements/">Community and Business
+      "https://www.w3.org/community/about/process/">Community and Business
       Group Process</a>. Terms in this Charter that conflict with those of the
       Community and Business Group Process are void.
     </p>
     <p>
       As with other Community Groups, W3C seeks organizational licensing
       commitments under the <a href=
-      'http://www.w3.org/community/about/agreements/cla/'>W3C Community
+      'https://www.w3.org/community/about/process/cla/'>W3C Community
       Contributor License Agreement (CLA)</a>. When people request to
       participate without representing their organization's legal interests,
       W3C will in general approve those requests for this group with the
@@ -257,9 +320,7 @@
     </p>
 
     <p>
-      The <a href="https://www.w3.org/Consortium/cepc/">W3C Code of
-      Ethics and Professional Conduct</a> applies to participation in
-      this group.
+      The <a href="https://www.w3.org/policies/code-of-conduct/">W3C Code of Conduct</a> and <a href="https://www.w3.org/policies/antitrust-2024/">W3C Antitrust and competition policy</a> apply to participation in this group.
     </p>
 
     <h2 id="worklimit">
@@ -276,14 +337,12 @@
     <p>
       Substantive Contributions to Specifications can only be made by Community
       Group Participants who have agreed to the <a href=
-      "http://www.w3.org/community/about/agreements/cla/">W3C Community
+      "https://www.w3.org/community/about/process/cla/">W3C Community
       Contributor License Agreement (CLA)</a>.
     </p>
     <p>
-      Specifications created in the Community Group must use the <a href=
-      "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document">
-      W3C Software and Document License</a>. All other documents produced by
-      the group should use that License where possible.
+      Reports other than Specifications published by this group should use the <a href=
+      "https://www.w3.org/copyright/software-license-2023/">W3C Software and Document License</a> where possible.
     </p>
     <p>
       Community Group participants agree to make all contributions in the
@@ -294,9 +353,9 @@
     <p id="githublicense">
       All Github repositories attached to the Community Group must contain a
       copy of the <a href=
-      "https://github.com/w3c/licenses/blob/master/CG-CONTRIBUTING.md">CONTRIBUTING</a>
+      "https://github.com/w3c/licenses/blob/main/CG-CONTRIBUTING.md">CONTRIBUTING</a>
       and <a href=
-      "https://github.com/w3c/licenses/blob/master/CG-LICENSE.md">LICENSE</a>
+      "https://github.com/w3c/licenses/blob/main/CG-LICENSE.md">LICENSE</a>
       files.
     </p>
     <h2 id="transparency">
@@ -363,7 +422,7 @@
       the group must use the following process to replace any current Chair(s)
       with a new Chair, consulting the Community Development Lead on election
       operations (e.g., voting infrastructure and using <a href=
-      "https://tools.ietf.org/html/rfc2777">RFC 2777</a>).
+      "https://datatracker.ietf.org/doc/html/rfc3797">RFC 3797</a>).
     </p>
     <ol>
       <li>Participants announce their candidacies. Participants have 14 days to
@@ -375,7 +434,7 @@
       <li>Participants vote. Participants have 21 days to vote for a single
       candidate, but this period ends as soon as all participants have voted.
       The individual who receives the most votes, no two from the same
-      organisation, is elected chair. In case of a tie, RFC2777 is used to
+      organisation, is elected chair. In case of a tie, RFC3797 is used to
       break the tie. An elected Chair may appoint co-Chairs.
       </li>
     </ol>
